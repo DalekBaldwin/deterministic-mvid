@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Configuration>Release</Configuration>
+    <Platform>AnyCPU</Platform>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <Deterministic>true</Deterministic>
+    <ThisDir>$(MSBuildThisFileDirectory)</ThisDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Foo.fs" />
+  </ItemGroup>
+  <Target Name="BuildBefore">
+    <PropertyGroup>
+      <RefIntPath>$(IntermediateOutputPath)/refint/$(MSBuildProjectName).dll</RefIntPath>
+    </PropertyGroup>
+    <MSBuild Projects="$(MSBuildProjectFile)"
+             Targets="Build" />
+    <Copy SourceFiles="$(RefIntPath)"
+          DestinationFolder="$(ThisDir)" />
+    <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).before.dll" />
+  </Target>
+
+  <Target Name="BuildAfter">
+    <PropertyGroup>
+      <RefIntPath>$(IntermediateOutputPath)/refint/$(MSBuildProjectName).dll</RefIntPath>
+    </PropertyGroup>
+    <Touch Files="Foo.fs"
+           ForceTouch="true" />
+    <MSBuild Projects="$(MSBuildProjectFile)"
+             Targets="Build" />
+    <Copy SourceFiles="$(RefIntPath)"
+          DestinationFolder="$(ThisDir)" />
+    <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).after.dll" />
+  </Target>
+</Project>
