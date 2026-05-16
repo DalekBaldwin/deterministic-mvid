@@ -1,0 +1,3 @@
+- Run build.ps1
+- Execute mvid.fsx
+- Note different MVIDs are produced before and after touching Foo.fs and rebuilding
