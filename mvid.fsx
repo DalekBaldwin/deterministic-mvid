@@ -16,4 +16,4 @@ let before = "Foo.before.dll"
 let after = "Foo.after.dll"
 
 getMvid before
-getMVid after
+getMvid after
