@@ -12,8 +12,13 @@ let getMvid refDll =
     let mvid = sourceReader.GetGuid(loc)
     printfn "%s %s at %s" (mvid.ToString()) refDll (DateTime.Now.ToString())
 
-let before = "Foo.before.dll"
-let after = "Foo.after.dll"
+let refbefore = "Foo.ref.before.dll"
+let refafter = "Foo.ref.after.dll"
+let fullbefore = "Foo.full.before.dll"
+let fullafter = "Foo.full.after.dll"
 
-getMvid before
-getMvid after
+getMvid refbefore
+getMvid refafter
+
+getMvid fullbefore
+getMvid fullafter

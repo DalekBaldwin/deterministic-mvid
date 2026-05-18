@@ -14,18 +14,24 @@
   <Target Name="BuildBefore">
     <PropertyGroup>
       <RefIntPath>$(IntermediateOutputPath)/refint/$(MSBuildProjectName).dll</RefIntPath>
+      <IntPath>$(IntermediateOutputPath)/$(MSBuildProjectName).dll</IntPath>
     </PropertyGroup>
     <MSBuild Projects="$(MSBuildProjectFile)"
              Targets="Build" />
     <Copy SourceFiles="$(RefIntPath)"
           DestinationFolder="$(ThisDir)" />
     <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
-          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).before.dll" />
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).ref.before.dll" />
+    <Copy SourceFiles="$(IntPath)"
+          DestinationFolder="$(ThisDir)" />
+    <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).full.before.dll" />
   </Target>
 
   <Target Name="BuildAfter">
     <PropertyGroup>
       <RefIntPath>$(IntermediateOutputPath)/refint/$(MSBuildProjectName).dll</RefIntPath>
+      <IntPath>$(IntermediateOutputPath)/$(MSBuildProjectName).dll</IntPath>
     </PropertyGroup>
     <Touch Files="Foo.fs"
            ForceTouch="true" />
@@ -34,6 +40,10 @@
     <Copy SourceFiles="$(RefIntPath)"
           DestinationFolder="$(ThisDir)" />
     <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
-          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).after.dll" />
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).ref.after.dll" />
+    <Copy SourceFiles="$(IntPath)"
+          DestinationFolder="$(ThisDir)" />
+    <Move SourceFiles="$(ThisDir)/$(MSBuildProjectName).dll"
+          DestinationFiles="$(ThisDir)/$(MSBuildProjectName).full.after.dll" />
   </Target>
 </Project>
